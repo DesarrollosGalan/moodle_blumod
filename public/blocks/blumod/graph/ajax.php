@@ -48,6 +48,10 @@ try {
             echo json_encode(repository::get_course_structure($courseid));
             break;
 
+        case 'get_course_structure_with_resources':
+            echo json_encode(repository::get_course_structure_with_resources($courseid));
+            break;
+
         default:
             http_response_code(400);
             echo json_encode(['error' => 'Unknown action: ' . $action]);

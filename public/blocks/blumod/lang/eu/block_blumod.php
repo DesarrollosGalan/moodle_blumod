@@ -53,4 +53,5 @@ $string['semanticviews_view4'] = 'Learning units (BLU) eta baliabideen arteko er
 $string['semanticviews_view5'] = 'Ebaluazio elementu eta Learning Unit (BLU)-en arteko erlazioak';
 $string['semanticviews_view6'] = 'Ikastaroaren egitura';
 $string['semanticviews_view7'] = 'Ikastaroaren egitura konposatua';
+$string['semanticviews_view8'] = 'Ikastaroaren egitura eta baliabideak';
 $string['semanticviews_view_empty'] = 'Ez dago emaitzarik ikuste horretan';

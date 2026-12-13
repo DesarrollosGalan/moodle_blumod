@@ -66,6 +66,9 @@ echo html_writer::script('
     <option value="get_course_structure" data-mode="compound">
         <?php echo get_string('semanticviews_view7', 'block_blumod'); ?>
     </option>
+    <option value="get_course_structure_with_resources" data-mode="graph">
+        <?php echo get_string('semanticviews_view8', 'block_blumod'); ?>
+    </option>
 </select>
 
 <button id="loadBtn"><?php echo get_string('semanticviews_view', 'block_blumod'); ?></button>

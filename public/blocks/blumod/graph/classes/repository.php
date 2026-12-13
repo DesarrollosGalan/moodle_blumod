@@ -145,6 +145,57 @@ class repository {
     }
 
     /**
+     * Query ForjaLens: no existe. Desarrollada para la maemoria de la tesis y obtener imagen.
+     */
+    public static function get_course_structure_with_resources(int $courseid): array {
+        global $DB;
+
+        $structure = self::get_course_structure($courseid)['results']['bindings'];
+        $resources = self::get_learningunit_resource_relations($courseid)['results']['bindings'];
+        if (empty($structure) && empty($resources)) {
+            return self::to_bindings([]);
+        }
+
+        $literal = fn($value) => ['type' => 'literal', 'value' => (string) $value];
+
+        // Las filas de estructura solo relacionan BLU entre sí
+        foreach ($structure as &$row) {
+            $row['sourceType'] = $literal('lu');
+            if (isset($row['target'])) {
+                $row['targetType'] = $literal('lu');
+            }
+        }
+        unset($row);
+
+        $subids = [];
+        foreach ($structure as $row) {
+            if (($row['type']['value'] ?? null) === 'sub') {
+                $subids[$row['target']['value']] = true;
+            }
+        }
+
+        $course = get_course($courseid);
+        $rootid = 'course-' . $courseid;
+        $blus = $DB->get_records('block_blu', ['course' => $courseid], 'id ASC', 'id, description');
+        $roots = [];
+        foreach ($blus as $blu) {
+            if (empty($subids[$blu->id])) {
+                $roots[] = [
+                    'source' => $literal($rootid),
+                    'sourceLabel' => $literal($course->fullname),
+                    'sourceType' => $literal('course'),
+                    'target' => $literal($blu->id),
+                    'targetLabel' => $literal($blu->description),
+                    'targetType' => $literal('lu'),
+                    'type' => $literal('course_learningunit'),
+                ];
+            }
+        }
+
+        return ['results' => ['bindings' => array_merge($roots, $structure, $resources)]];
+    }
+
+    /**
      * Query ForjaLens: learning_units_without_resources()
      * Puede darse el caso que se asigne alguna "resource" de la tabla {modules} y que no esté ni en BLUMOD_LEARNINGRESOURCE_TYPES ni en BLUMOD_ASSESSMENTITEMS_TYPES. 
      * En ese caso, se considerará que tiene alguna asignación al tener un registro en la tabla {block_blumod}, y no se muestra en esta consulta.
