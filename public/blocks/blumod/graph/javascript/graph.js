@@ -227,7 +227,8 @@ const NODE_COLORS = {
     choice: "#27ae60",
     questionnaire: "#c0392b",
     manual: "#34495e",
-    lu: "#2ecc71"
+    lu: "#2ecc71",
+    course: "#ffd49d"
 };
 
 function getNodeColor(type) {
